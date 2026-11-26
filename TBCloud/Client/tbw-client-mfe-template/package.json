@@ -2,6 +2,7 @@
   "name": "tbw-client-mfe-template",
   "version": "0.0.0",
   "scripts": {
+    "postinstall": "patch-package",
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
@@ -19,6 +20,9 @@
     "@angular/forms": "22.2.4",
     "@angular/platform-browser": "22.2.4",
     "@angular/router": "22.2.4",
+    "@angular/localize": "22.2.4",
+    "@tb/core": "file:./tb-core.tgz",
+    "@tb/icons": "git+https://github.com/Microarea/ngx-icons.git",
     "es-module-shims": "^2.8.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
@@ -30,6 +34,7 @@
     "@angular/compiler-cli": "22.2.4",
     "@softarc/native-federation-orchestrator": "^4.8.0",
     "jsdom": "^30.0.0",
+    "patch-package": "^8.0.1",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
   }

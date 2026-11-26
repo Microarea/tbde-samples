@@ -1,0 +1,44 @@
+diff --git a/node_modules/@angular-architects/native-federation/src/tools/esbuild/angular-bundler.js b/node_modules/@angular-architects/native-federation/src/tools/esbuild/angular-bundler.js
+index 212153d..2eb82fd 100644
+--- a/node_modules/@angular-architects/native-federation/src/tools/esbuild/angular-bundler.js
++++ b/node_modules/@angular-architects/native-federation/src/tools/esbuild/angular-bundler.js
+@@ -54,7 +54,7 @@ export async function createAngularEsbuildContext(options, bundleName) {
+         sourcemap: !!sourcemapOptions.scripts && (sourcemapOptions.hidden ? 'external' : true),
+         thirdPartySourcemaps: sourcemapOptions.vendor,
+         tsconfig: tsConfigPath,
+-        jit: false,
++        jit: true,
+         advancedOptimizations: scriptSettings.optimize,
+         fileReplacements,
+         sourceFileCache: cache.bundlerCache,
+@@ -130,7 +130,7 @@ export async function createAngularEsbuildContext(options, bundleName) {
+         define: {
+             ...builderOptions.define,
+             ...scriptDefine,
+-            ngJitMode: 'false',
++            ngJitMode: 'true',
+         },
+         ...(builderOptions.loader ? { loader: builderOptions.loader } : {}),
+         resolveExtensions: ['.ts', '.tsx', '.mjs', '.js', '.cjs'],
+diff --git a/node_modules/@angular-architects/native-federation/src/tools/esbuild/node-modules-bundler.js b/node_modules/@angular-architects/native-federation/src/tools/esbuild/node-modules-bundler.js
+index 9e59522..3ca6ff3 100644
+--- a/node_modules/@angular-architects/native-federation/src/tools/esbuild/node-modules-bundler.js
++++ b/node_modules/@angular-architects/native-federation/src/tools/esbuild/node-modules-bundler.js
+@@ -79,7 +79,7 @@ export async function createNodeModulesEsbuildContext(options, settings) {
+         sourcemap: !!settings.sourcemap,
+         thirdPartySourcemaps: false,
+         advancedOptimizations,
+-        jit: false,
++        jit: true,
+     };
+     const jsTransformer = new JavaScriptTransformer({
+         ...outputOptions,
+@@ -117,7 +117,7 @@ export async function createNodeModulesEsbuildContext(options, settings) {
+         ],
+         define: {
+             ...scriptDefine,
+-            ngJitMode: "false",
++            ngJitMode: "true",
+         },
+         ...(settings.loader ? { loader: settings.loader } : {}),
+         resolveExtensions: [".mjs", ".js", ".cjs"],

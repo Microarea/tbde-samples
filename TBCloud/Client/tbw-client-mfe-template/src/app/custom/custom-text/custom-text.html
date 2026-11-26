@@ -1,0 +1,78 @@
+<tb-control-template #controlTemplate>
+  @if (rows < 2 && !multiline) {
+    <input
+      class="tb-text tbc-fill"
+      [ngClass]="{ tbPassword: password }"
+      [ngClass]="fontClass"
+      kendoTextBox
+      maxlength="{{ maxLength }}"
+      [(ngModel)]="displayValue"
+      [disabled]="disabled || !getEnabled()"
+      tbColored
+      [backgroundColor]="backgroundColor"
+      [style.background-color]="backgroundColor"
+      [ngClass]="{ 'inside-be': $safeNavigationMigration(insideBodyEditDirective?.bodyEditService) }"
+      [textColor]="textColor"
+      [colored]="colored"
+      spellcheck="false"
+      autocomplete="off"
+      [tabindex]="tabindex"
+      [type]="getType()"
+      />
+      @if (!!fontName) {
+        <button
+          kendoButton
+          class="tb-button tb-button-icon ct-button"
+          (click)="showFontGlyphsPicker()"
+          [disabled]="disabled || !getEnabled()"
+          [title]="_TB('Insert glyph')"
+        >
+             <m4-icon icon="tb-more"></m4-icon>
+        </button>
+      }
+    }
+    @if (rows > 1 || multiline) {
+      <textarea
+        #textarea
+        kendoTextArea
+        class="tb-textarea tbc-fill"
+        name="{{ cmpId }}"
+        maxlength="{{ maxLength }}"
+        [readonly]="readonly  || !getEnabled()"
+        [(ngModel)]="displayValue"
+        [disabled]="disabled"
+        rows="{{ rows }}"
+        tbColored
+            [ngStyle]="{
+                width: textareaWidth(controlTemplate),
+                height: textareaHeight()
+            }"
+        [ngClass]="{ 'inside-be': $safeNavigationMigration(insideBodyEditDirective?.bodyEditService) }"
+        [ngClass]="fontClass"
+        [backgroundColor]="backgroundColor"
+        [style.background-color]="backgroundColor"
+        [textColor]="textColor"
+        [colored]="colored"
+        spellcheck="false"
+        autocomplete="new-password"
+        [tabindex]="tabindex"
+      ></textarea>
+  @if (!!fontName) {
+        <button
+          kendoButton
+          class="tb-button tb-button-icon ct-button"
+          (click)="showFontGlyphsPicker()"
+          [disabled]="disabled || !getEnabled()"
+          [title]="_TB('Insert glyph')"
+        >
+             <m4-icon icon="tb-more"></m4-icon>
+        </button>
+      }
+    }
+  </tb-control-template>
+      <tb-font-glyphs-picker
+        #glyphWindow
+        [(displayValue)]="displayValue"
+        [fontName]="fontName"
+      >
+      </tb-font-glyphs-picker>

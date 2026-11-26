@@ -1,0 +1,39 @@
+:host(custom-text) {
+    background-color: red;
+    &.normal {
+        //height: 27px;  04/2020
+    }
+    margin: 0px;
+    &.rightAlign {
+        input {
+            text-align: right;
+        }
+    }
+    input.inside-be {
+        height: 28px; //LUCA, c'è un default di 24, ma i componenti inseriscono dinamicamente l'altezza specificata nel bodyeditservice
+    }
+    textarea.inside-be {
+        resize: both;
+        height: 28px; //LUCA, c'è un default di 24, ma i componenti inseriscono dinamicamente l'altezza specificata nel bodyeditservice
+    }
+
+    :host-context(td) {
+        .tb-textarea {
+            &:not(:focus) {
+                height: 28px !important;
+            }
+            &:focus {
+              position: absolute;
+              // height: 80px;
+              z-index: 10;
+            }
+        }
+    }
+}
+
+//issue #1733: pcarpinacci -> Gestione campo password che evita di essere salvata dal Browser e riproposta
+.tbPassword {
+    text-security: disc;
+    -webkit-text-security: disc;
+    -mox-text-security: disc;
+}

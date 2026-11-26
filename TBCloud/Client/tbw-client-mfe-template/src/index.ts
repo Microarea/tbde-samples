@@ -1,0 +1,1 @@
+export { CustomModule } from "./app/custom/custom-module"
