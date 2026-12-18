@@ -19,7 +19,13 @@
       "architect": {
         "build": {
           "builder": "@angular-architects/native-federation:build",
-          "options": {},
+          "options": {
+            "styles": [
+              {
+                "input": "node_modules/@progress/kendo-theme-default/dist/all.css"
+              }
+            ]
+          },
           "configurations": {
             "production": {
               "target": "tbw-client-mfe-template:esbuild:production"
@@ -42,7 +48,14 @@
           }
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "styles": [
+              {
+                "input": "node_modules/@progress/kendo-theme-default/dist/all.css"
+              }
+            ]
+          }
         },
         "esbuild": {
           "builder": "@angular/build:application",
@@ -57,8 +70,13 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
-            "polyfills": ["es-module-shims"]
+            "styles": [
+              "src/styles.scss"
+            ],
+            "polyfills": [
+              "es-module-shims",
+              "@angular/localize/init"
+            ]
           },
           "configurations": {
             "production": {

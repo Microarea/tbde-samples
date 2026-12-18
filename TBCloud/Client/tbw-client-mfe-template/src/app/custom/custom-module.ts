@@ -6,11 +6,13 @@ import { CustomTextComponent } from './custom-text/custom-text';
 import { TbIconsModule } from '@tb/icons';
 import { CustomService } from './custom-service';
 import { CustomDirective } from './custom-directive';
+import { CustomComponent } from './custom-component/custom-component';
 
 @NgModule({
   declarations: [
     CustomTextComponent,
-    CustomDirective
+    CustomDirective,
+    CustomComponent
   ],
   imports: [
     CommonModule,
@@ -19,10 +21,15 @@ import { CustomDirective } from './custom-directive';
     TbIconsModule.forRoot(),
   ],
   exports: [
-    CustomTextComponent, CustomDirective
+    CustomTextComponent, CustomDirective, CustomComponent
   ],
   providers: [
     CustomService
   ]
 })
-export class CustomModule { }
+export class CustomModule {
+  // This is here to instantiate CustomService without having to inject it manually
+  constructor(customService: CustomService) {
+    console.log("CustomService", customService)
+  }
+}

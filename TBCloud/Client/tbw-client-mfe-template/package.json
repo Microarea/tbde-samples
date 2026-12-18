@@ -25,7 +25,15 @@
     "@tb/icons": "git+https://github.com/Microarea/ngx-icons.git",
     "es-module-shims": "^2.8.0",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "@progress/kendo-licensing": "^1.11.0",
+    "@progress/kendo-angular-buttons": "25.3.0",
+    "@progress/kendo-angular-common": "25.3.0",
+    "@progress/kendo-angular-icons": "25.3.0",
+    "@progress/kendo-angular-l10n": "25.3.0",
+    "@progress/kendo-angular-popup": "25.3.0",
+    "@progress/kendo-svg-icons": "^4.0.0",
+    "@progress/kendo-theme-default": "^14.6.1"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "22.2.4",
